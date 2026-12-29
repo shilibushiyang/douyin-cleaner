@@ -6,7 +6,7 @@
 - GitHub 仓库：<https://github.com/shilibushiyang/douyin-cleaner>
 - 下载 v0.3.6（手动安装 zip）：<https://github.com/shilibushiyang/douyin-cleaner/releases/tag/v0.3.6>
 - 隐私政策：<https://shilibushiyang.github.io/douyin-cleaner/privacy.html>
-- Microsoft Edge 加载项商店：已提交首次上架审核（通过后在此补商店链接）
+- Microsoft Edge 加载项商店：已提交首次上架审核，状态「正在审阅」（Store ID `0RDCKBMGBBMS`；审核通过后商店链接：<https://microsoftedge.microsoft.com/addons/detail/ljlfhhpihccnhfhofcnihpifaljcoepk>）
 
 > 非官方项目，与抖音 / TikTok 及其关联公司无关；仅改本机浏览器里的页面显示与视频播放状态。
 

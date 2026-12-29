@@ -203,4 +203,4 @@ Notes for certification (v0.3.6):
 
 ## 商店提交历史
 
-- **v0.3.6**：首次提交（等待提交后回填状态、Store ID 与提交时间）。
+- **v0.3.6**：2026-12-29 首次提交，Partner Center 状态「正在审阅」（预计 7 个工作日）。Store ID `0RDCKBMGBBMS`；CRX ID `ljlfhhpihccnhfhofcnihpifaljcoepk`；Product ID `fa51c9bd-8151-4aa7-933a-1291c9d6408f`；商店链接（审核通过后生效）：<https://microsoftedge.microsoft.com/addons/detail/ljlfhhpihccnhfhofcnihpifaljcoepk>。提交内容：程序包 0.3.6（`douyin-cleaner-edge-v0.3.6-store.zip`，61,859 B，SHA256 `C6C1C837F9AE3D5AA128332640617F38051A42D8C115A86C441C4F784ACF3D42`）/ 可用性 公用（241/241 市场，未来市场未勾）/ 属性 高效工作、网站 https://github.com/shilibushiyang/douyin-cleaner、支持 https://github.com/shilibushiyang/douyin-cleaner/issues、成人内容未勾 / 隐私：单一用途 446/1000、storage 理由 144/1000、主机权限理由 210/1000、远程代码「否」、数据使用未勾、隐私政策 URL https://shilibushiyang.github.io/douyin-cleaner/privacy.html、三项披露声明勾选 / Store 一览：中文(中国) 1268 字符 + 英语 2946 字符 description，各 7 个搜索词（中文：轻量抖音、轻量tiktok、抖音净化、抖音去广告、抖音网页版、抖音视频暂停、tiktok 去广告；英文：lightweight douyin、lightweight tiktok、douyin cleaner、douyin web、tiktok cleaner、tiktok web、video pause），logo-300、promo-440x280、4 张 1280×800 截图、promo-1400x560 / 认证说明：testerInfoYes、「认证说明」1947 字符英文（第 10 节全文）。提交后左侧五步均为已完成。

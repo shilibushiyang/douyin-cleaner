@@ -57,6 +57,7 @@
 - 权限保持最小：仅 `storage`；站点仅 `https://www.douyin.com/*` 与 `https://www.tiktok.com/*`。
 - 保留历史产物 `dist/douyin-cleaner-edge-v0.3.5/` 与 `.zip` 未动；测试脚本新增 `tools/verify-live-v036.mjs`、`tools/capture-headed-popup.mjs`、`tools/capture-keyword-popup.mjs` 便于复现验收。
 - **发布（2026-12-29）**：GitHub <https://github.com/shilibushiyang/douyin-cleaner>（main、tag `v0.3.6`、Release 附件 `douyin-cleaner-edge-v0.3.6.zip`）；GitHub Pages 隐私页 <https://shilibushiyang.github.io/douyin-cleaner/privacy.html>；商店上传包 `store-assets/douyin-cleaner-edge-v0.3.6-store.zip`（根目录直接 `manifest.json`，与 dist zip 内容相同但少顶层文件夹）。manifest 仅新增 `homepage_url` 指向 GitHub 仓库，功能代码零改动，单测 20/20 重跑通过。
+- **Edge 商店提交（2026-12-29）**：Partner Center 首次上架提交成功，状态「正在审阅」（预计 7 个工作日）。Store ID `0RDCKBMGBBMS`，CRX ID `ljlfhhpihccnhfhofcnihpifaljcoepk`，Product ID `fa51c9bd-8151-4aa7-933a-1291c9d6408f`；可见性 公用（241 市场）、类别 高效工作、语言 中文(中国)+英语（双语 description、各 7 个搜索词，中文含「轻量抖音」「轻量tiktok」）、认证说明 1947 字符；商店链接待审核通过后生效：<https://microsoftedge.microsoft.com/addons/detail/ljlfhhpihccnhfhofcnihpifaljcoepk>（提交详情见 `store-assets/store-listing.md` 商店提交历史）。
 
 ## v0.3.5 — 2026-12-28（弹窗左上角品牌图标同步为小写 t 新图标）
 
