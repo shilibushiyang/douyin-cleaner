@@ -1,0 +1,231 @@
+/*
+ * 刷停 · 抖音网页净化（非官方）— 页面级隐藏样式
+ *
+ * 只有 <html> 上同时存在 st-on 与对应开关类名时才生效。
+ * v0.3.6：精简掉多层嵌套 :has() 链，降低播放器高频 class 变动引发的样式重算开销；
+ * 外框残留与哈希类名红点在 JS 端用增量属性（data-st-promo / data-st-dot）精准补齐。
+ */
+
+/* 下载客户端 / 客户端推广入口（所有选择器与 core/rules.js DOWNLOAD_SELECTORS 保持一致） */
+html.st-on.st-hide-download #douyin-web-download-guide-container,
+html.st-on.st-hide-download [data-popupid]:has(a[download*="douyin-downloader"]),
+html.st-on.st-hide-download div:has(> a[download*="douyin-downloade"]),
+html.st-on.st-hide-download a[download*="douyin-downloade"],
+html.st-on.st-hide-download a[href*="/downloadpage/pc"],
+html.st-on.st-hide-download .jx-pill,
+html.st-on.st-hide-download div:has(> div > img[src*="jxWeakBtnBg"]),
+html.st-on.st-hide-download [data-e2e="douyin-navigation"] div:has(> div > img[src*="douyin-pc-web"]),
+html.st-on.st-hide-download [data-e2e="douyin-navigation"] div:has(> div:only-child > img[src*="douyin-pc-web"]),
+html.st-on.st-hide-download [data-e2e="douyin-navigation"] div:only-child:has(> img[src*="/webcast/douyin_live/media/"]),
+html.st-on.st-hide-download [data-e2e="side-nav-utilities-get-app"] {
+  display: none !important;
+}
+
+/* JS 增量标记的下载入口外层小容器 */
+html.st-on.st-hide-download [data-st-promo="1"] {
+  display: none !important;
+}
+
+/* 登录弹窗与登录遮罩：全屏登录弹窗交给 JS 点页面自带关闭按钮（避免 CSS 藏了外观却锁死滚动/焦点） */
+html.st-on.st-hide-login .douyin_login_iframe,
+html.st-on.st-hide-login [id^="related-video-card-login-guide"] {
+  display: none !important;
+}
+
+html.st-on.st-hide-login [id^="related-video-card-login-guide"] + div {
+  filter: none !important;
+}
+
+/* 未读红点（Semi Design 角标圆点，只限导航/顶栏入口；卡片点赞数不受影响） */
+html.st-on.st-hide-reddot [data-e2e="douyin-navigation"] .semi-badge-dot,
+html.st-on.st-hide-reddot [data-e2e="notice-entry"] .semi-badge-dot,
+html.st-on.st-hide-reddot [data-e2e="im-entry"] .semi-badge-dot,
+html.st-on.st-hide-reddot nav .semi-badge-dot {
+  display: none !important;
+}
+
+html.st-on [data-st-dot="1"] {
+  display: none !important;
+}
+
+/* 由 cleaner.js 打上 data-st-hidden 的卡片（广告 / 直播 / 关键词） */
+html.st-on [data-st-hidden] {
+  display: none !important;
+}
+
+/*
+ * 以下是插件自己的浮层（提示条 / 遮罩 / 左下角小提示）。
+ * 品牌配色：深色 #161823 + 玫红 #FE2C55 + 青色 #25F4EE（不使用任何官方商标图形）。
+ */
+
+#st-toast {
+  position: fixed !important;
+  left: 18px !important;
+  bottom: 18px !important;
+  z-index: 2147483500 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 480px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 9px 14px 9px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(22, 24, 35, 0.95) !important;
+  border-left: 3px solid #25f4ee !important;
+  color: #fafafa !important;
+  font: 500 13px/1.4 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+#st-toast .st-toast-brand {
+  display: inline-block !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: #fe2c55 !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  flex: none !important;
+}
+
+#st-toast .st-toast-text {
+  color: #fafafa !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+#st-video-notice {
+  position: fixed !important;
+  top: 14px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483400 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  max-width: min(760px, calc(100vw - 32px)) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background: #161823 !important;
+  color: #fafafa !important;
+  border: 1px solid rgba(254, 44, 85, 0.65) !important;
+  font: 400 13px/1.45 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+  text-align: left !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+#st-video-notice .st-vn-badge {
+  flex: none !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: #fe2c55 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+#st-video-notice .st-vn-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+}
+
+#st-video-notice .st-vn-title {
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+#st-video-notice .st-vn-reason {
+  color: #fda4af !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#st-video-notice .st-vn-hint {
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+#st-video-notice .st-vn-watch,
+#st-video-veil .st-veil-watch {
+  flex: none !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 6px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  font: 600 12px/1.4 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+#st-video-notice .st-vn-watch:hover,
+#st-video-veil .st-veil-watch:hover {
+  background: rgba(254, 44, 85, 0.24) !important;
+  border-color: rgba(254, 44, 85, 0.75) !important;
+}
+
+#st-video-veil {
+  position: fixed !important;
+  z-index: 2147483300 !important;
+  display: none !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border-radius: 10px !important;
+  background: rgba(12, 12, 16, 0.95) !important;
+  color: #fafafa !important;
+  font: 400 14px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+  text-align: center !important;
+}
+
+#st-video-veil .st-veil-title {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+#st-video-veil .st-veil-reason {
+  color: #fda4af !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  max-width: 92% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#st-video-veil .st-veil-hint {
+  color: #a1a1aa !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin-bottom: 4px !important;
+}
+
+#st-video-veil .st-veil-watch {
+  padding: 8px 20px !important;
+  font-size: 13px !important;
+}

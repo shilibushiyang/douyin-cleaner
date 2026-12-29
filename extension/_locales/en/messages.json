@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "ShuaTing · Douyin Web Cleaner (Unofficial)"
+  },
+  "extShortName": {
+    "message": "ShuaTing"
+  },
+  "extDescription": {
+    "message": "Local-only cleaner for Douyin & TikTok web feeds (ads, live cards, login popups, download prompts) plus offscreen video pause and buffer release. No network requests, no data collection."
+  },
+  "actionTitle": {
+    "message": "ShuaTing · Douyin Web Cleaner (Unofficial)"
+  }
+}

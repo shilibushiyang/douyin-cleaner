@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "刷停 · 抖音网页净化（非官方）"
+  },
+  "extShortName": {
+    "message": "刷停"
+  },
+  "extDescription": {
+    "message": "抖音 / TikTok 网页版本地净化（广告/直播卡片、登录弹窗、下载提示）与离屏视频暂停、缓冲释放；不联网、不收集数据。"
+  },
+  "actionTitle": {
+    "message": "刷停 · 抖音网页净化（非官方）"
+  }
+}

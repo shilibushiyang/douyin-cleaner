@@ -1,0 +1,27 @@
+刷停 · 抖音网页净化（非官方）— 第三方参考与致谢
+================================================
+
+本扩展的代码（extension/ 下全部文件）为独立编写，采用 PolyForm Noncommercial License 1.0.0（见 LICENSE）。
+
+在调研抖音网页版页面结构、选择器与实现思路时，参考了以下公开资料；仅参考了页面结构信息与做法，
+未复制其源代码，也未在运行时依赖它们：
+
+1. WhiteSevs / TamperMonkeyScript（GPL-3.0）
+   https://github.com/WhiteSevs/TamperMonkeyScript
+   参考内容：scripts-vite/抖音优化 目录下的页面结构笔记（如 feed 容器、导航栏、搜索区域、
+   登录弹窗与关闭按钮、下载客户端提示相关的 CSS 选择器与做法规避说明）。
+   该仓库采用 GPL-3.0，本扩展与其无代码复用关系，特此署名致谢。
+   ScriptCat 页面：https://scriptcat.org/zh-CN/script-show-page/2534
+
+2. MDN Web Docs — HTMLMediaElement.load()
+   https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/load
+   参考内容：移除媒体源并重新加载以释放资源的浏览器标准行为。
+
+如有遗漏或异议，请通过项目仓库反馈，我们会及时更正。
+
+
+隐私与网络声明
+--------------
+本扩展不包含任何远程代码、统计上报或网络请求；所有设置只保存在本机 chrome.storage.local。
+权限仅 storage；站点范围仅 https://www.douyin.com/* 与 https://www.tiktok.com/*。
+不写入站点账号数据，不修改远端任何内容。

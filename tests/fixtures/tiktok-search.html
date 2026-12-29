@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Search results | TikTok</title>
+  <!-- 离线夹具：模拟 TikTok 网页版搜索页搜索视频卡（2026-12-28 Edge 已登录真实页面采集）
+       真实结构：卡片容器为无稳定语义类名的 div，直接子节点包含 data-e2e="search-card-desc" -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.4 sans-serif; background: #000; color: #fff; }
+    .grid { display: flex; flex-wrap: wrap; gap: 10px; padding: 20px; }
+    .scard { width: 183px; height: 302px; background: #222; position: relative; overflow: hidden; }
+    .scard img { width: 183px; height: 220px; display: block; }
+    .desc { padding: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="grid">
+      <div id="searchKw" class="css-17edh63 e1a72kbj7 scard">
+        <img src="thumb.svg" alt="">
+        <div class="desc" data-e2e="search-card-desc">Happy new year #fyp #catsoftiktok #cat</div>
+        <div data-e2e="search-card-video-caption">Happy new year #fyp #catsoftiktok #cat</div>
+      </div>
+      <div id="searchNormal" class="css-17edh63 e1a72kbj7 scard">
+        <img src="thumb.svg" alt="">
+        <div class="desc" data-e2e="search-card-desc">ordinary dance clip</div>
+        <div data-e2e="search-card-video-caption">ordinary dance clip</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

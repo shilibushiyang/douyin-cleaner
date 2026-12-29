@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Explore | TikTok</title>
+  <!-- 离线夹具：模拟 TikTok 网页版 /explore 的真实 data-e2e 结构（2026-12-27 实测采集） -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.4 sans-serif; background: #000; color: #fff; }
+    .layout { display: flex; }
+    nav { width: 240px; padding: 12px; background: #111; }
+    nav button { display: block; margin: 16px 0; width: 180px; height: 40px; }
+    main { flex: 1; padding: 12px; }
+    .hero-row { display: flex; gap: 10px; }
+    .hero { display: inline-block; width: 366px; height: 286px; background: #333; position: relative; overflow: hidden; }
+    .hero img { width: 366px; height: 286px; display: block; }
+    .hero .cover { width: 100%; height: 100%; }
+    .grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .card { width: 238px; height: 318px; background: #222; position: relative; overflow: hidden; }
+    .card img, .card canvas { width: 238px; height: 318px; display: block; }
+    .card .label { position: absolute; left: 6px; top: 6px; background: #f00; padding: 1px 6px; }
+    #login-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; z-index: 50; }
+    #loginModalContentContainer { width: 380px; height: 300px; background: #161823; position: relative; }
+    [data-e2e="modal-close-inner-button"] { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; background: #f33; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <a data-e2e="nav-foryou" href="/">推荐</a>
+      <a data-e2e="nav-explore" href="/explore">探索</a>
+      <button type="button" data-e2e="side-nav-utilities-get-app">获取应用</button>
+    </nav>
+    <main>
+      <section data-e2e="explore-hero-section">
+        <div class="hero-row">
+          <div id="heroKw" data-e2e="explore-hero-card-0" class="hero">
+            <div class="cover" role="button" tabindex="0" aria-label="Cat hero video clip"><img src="thumb.svg" alt=""></div>
+          </div>
+          <div id="heroNormal" data-e2e="explore-hero-card-1" class="hero">
+            <div class="cover" role="button" tabindex="0" aria-label="Ordinary hero clip"><span>Ordinary hero clip</span><img src="thumb.svg" alt=""></div>
+          </div>
+        </div>
+      </section>
+      <div class="grid" data-e2e="explore-item-list">
+        <div id="cardAd" data-e2e="explore-item" class="card">
+          <canvas width="238" height="318"></canvas><span class="label">Ad</span>
+        </div>
+        <div id="cardLive" data-e2e="explore-item" class="card">
+          <img src="thumb.svg" alt=""><span class="label">LIVE</span>
+        </div>
+        <div id="cardSp" data-e2e="explore-item" class="card">
+          <img src="thumb.svg" alt=""><span class="label">Sponsored</span>
+        </div>
+        <div id="cardKw" data-e2e="explore-item" class="card">
+          <img src="thumb.svg" alt="">
+          <div data-e2e="explore-card-desc-text">cute cat compilation</div>
+        </div>
+        <div id="cardCanvasOnly" data-e2e="explore-item" class="card">
+          <canvas width="238" height="318"></canvas>
+          <div>plain canvas clip</div>
+        </div>
+        <div id="cardNormal" data-e2e="explore-item" class="card">
+          <img src="thumb.svg" alt=""><div>ordinary video</div>
+        </div>
+        <div id="cardAdLike" data-e2e="explore-item" class="card">
+          <img src="thumb.svg" alt=""><div>Adventure park vlog</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="login-modal">
+    <div id="loginModalContentContainer" data-e2e="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+      <h2 id="login-modal-title" data-e2e="login-title">登录以搜索热门内容</h2>
+      <div data-e2e="modal-close-inner-button" role="button" tabindex="0" aria-label="关闭"></div>
+    </div>
+  </div>
+  <script>
+    // 模拟 TikTok 的真实行为：点击自带关闭按钮后，弹窗节点由页面自己移除
+    document.querySelector('#login-modal [data-e2e="modal-close-inner-button"]').addEventListener('click', function () {
+      var modal = document.getElementById('login-modal');
+      if (modal) modal.remove();
+      window.__loginClosedByPage = true;
+    });
+  </script>
+</body>
+</html>

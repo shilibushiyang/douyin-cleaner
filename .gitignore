@@ -1,0 +1,11 @@
+# 构建产物
+dist/
+
+# 测试产物与日志
+tests/artifacts/
+*.log
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db

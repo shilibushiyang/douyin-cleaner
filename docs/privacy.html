@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · 刷停 · 抖音网页净化（非官方）</title>
+<style>
+  :root { --ink:#1c1f2e; --muted:#6b7085; --pink:#fe2c55; --pink-dark:#c81e44; --cyan:#0fa6a2; --line:#e6e8f0; --bg:#f6f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .wrap { max-width: 840px; margin: 0 auto; padding: 48px 24px 64px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding: 36px 40px; box-shadow: 0 10px 30px rgba(30,34,60,.06); }
+  .top { display:flex; align-items:center; gap:14px; margin-bottom: 8px; }
+  .top img { width:56px; height:56px; border-radius:14px; }
+  h1 { font-size: 27px; line-height:1.3; margin: 0; letter-spacing:.2px; }
+  .updated { color:var(--muted); font-size:14px; margin: 4px 0 24px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; color:var(--pink-dark); }
+  p, li { color:#394056; }
+  ul, ol { padding-left: 1.3em; margin: 8px 0; }
+  a { color: var(--pink-dark); }
+  code { background:#f1f2f8; color:#c81e44; border-radius:5px; padding: 1px 6px; font-size: 14px; }
+  .back { display:inline-block; margin-bottom:18px; color:var(--pink-dark); text-decoration:none; font-size:14px; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 14.5px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid #eef0f6; vertical-align: top; color:#394056; }
+  th { color: var(--pink-dark); white-space: nowrap; }
+  hr { border: none; border-top: 1px dashed #dfe2ee; margin: 34px 0 22px; }
+  @media (max-width: 600px) { .wrap { padding: 24px 14px 40px; } .card { padding: 24px 20px; border-radius:14px; } h1 { font-size:21px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← 返回项目首页</a>
+  <article class="card">
+    <div class="top">
+      <img src="logo-300.png" alt="刷停 · 抖音网页净化 图标">
+      <h1>隐私政策</h1>
+    </div>
+    <p class="updated">适用扩展：刷停 · 抖音网页净化（非官方） ShuaTing · Douyin Web Cleaner (Unofficial) · 生效日期：2026-12-29</p>
+
+    <p>本隐私政策说明“刷停 · 抖音网页净化（非官方）”（以下简称“本扩展”）如何处理你的信息。本扩展是与抖音（douyin.com）、TikTok（tiktok.com）官方无关的第三方开源工具，遵循“数据只留在本机”的原则。</p>
+
+    <h2>1. 总体原则</h2>
+    <ul>
+      <li>本扩展没有自建服务器，不向维护者或任何第三方发送、出售、共享任何数据。</li>
+      <li>不包含统计分析、追踪、广告或远程代码；扩展本身不发起任何网络请求（fetch / XHR / WebSocket / 上报都没有）。</li>
+      <li>不收集个人身份信息、账号密码、支付信息、位置信息或通讯录。</li>
+      <li>所有净化、隐藏、暂停与缓冲释放都只发生在你的设备上。</li>
+    </ul>
+
+    <h2>2. 本扩展会读取哪些信息（仅在本机使用）</h2>
+    <ol>
+      <li><strong>抖音 / TikTok 页面上的内容</strong>：在你浏览 www.douyin.com 或 www.tiktok.com 页面时，本扩展会读取页面上的卡片与文字信息（标题、描述、角标文案、作者名、封面尺寸、页面结构等），用于判断某张卡片是否为广告 / 直播 / 命中关键词、是否需要隐藏，以及某个视频是否位于视口内。这些信息只在本机内存中比对，不会离开你的设备。</li>
+      <li><strong>页面中的视频元素状态</strong>：为了实现切标签暂停、离屏暂停与缓冲释放，本扩展会读取页面里 <code>&lt;video&gt;</code> 元素的播放状态、是否静音、倍速、当前进度与视频源地址（<code>src</code> / <code>currentSrc</code>），并在本机暂停、移除视频源并调用 <code>load()</code> 释放缓冲，回到视口或回到标签页时恢复。不会下载、上传或保存视频内容。</li>
+      <li><strong>页面 DOM 与样式</strong>：本扩展通过隐藏元素（添加类名或注入样式表）实现净化，只改动本机浏览器里显示的页面，不向抖音 / TikTok 发送任何修改请求，不写平台黑名单，不改动你的账号数据。</li>
+      <li><strong>你主动输入的内容</strong>：你在弹窗里填写的关键词（含 <code>/正则/</code> 写法）只保存在本机，用于本机卡片文字匹配。</li>
+    </ol>
+
+    <h2>3. 网络请求说明</h2>
+    <p>本扩展<strong>不发起任何网络请求</strong>，也不加载远程脚本、远程样式或远程配置；所有代码、规则与样式都打包在扩展安装包内。</p>
+    <p>抖音 / TikTok 页面自身产生的请求（登录、视频播放、推荐等）由页面按平台自己的隐私政策发起，与本扩展无关；本扩展不会拦截、篡改或转发这些请求。</p>
+
+    <h2>4. 本地存储</h2>
+    <table>
+      <thead><tr><th>存储位置</th><th>内容</th><th>用途</th><th>清除方式</th></tr></thead>
+      <tbody>
+        <tr><td><code>chrome.storage.local</code>（键 <code>stConfig</code>）</td><td>开关设置（11 个开关 + 总开关）与关键词列表（最多 100 个，单个最长 48 字）</td><td>记住你的配置</td><td>卸载扩展，或在弹窗中删除关键词 / 恢复默认</td></tr>
+        <tr><td>页面 <code>sessionStorage</code>（键 <code>st:watch:&lt;视频ID&gt;</code>）</td><td><code>1</code> 标记</td><td>记住你在视频详情页点了「仍然观看」，当前标签页内不再对同一视频提示</td><td>关闭标签页即失效</td></tr>
+      </tbody>
+    </table>
+    <p>以上数据都保存在你的设备上，不包含个人身份信息，卸载扩展后由浏览器清除。本扩展不申请 <code>cookies</code>、<code>history</code>、<code>downloads</code>、<code>tabs</code> 等任何额外权限。</p>
+
+    <h2>5. 权限用途</h2>
+    <ul>
+      <li><strong>storage</strong>：在本机保存上述开关设置与关键词列表。</li>
+      <li><strong>访问 https://www.douyin.com/* 与 https://www.tiktok.com/*</strong>：只在这两个站点运行净化脚本、样式与视频守卫脚本。本扩展不会在其他网站上运行，也不申请任何与净化无关的权限（如麦克风、摄像头、下载、历史记录等）。</li>
+    </ul>
+
+    <h2>6. 第三方</h2>
+    <p>抖音 / TikTok 页面本身的功能（登录、播放、推荐等）由平台按其自身隐私政策提供，与本扩展无关。本扩展不会把你的数据提供给抖音、TikTok 或任何其他方。</p>
+
+    <h2>7. 联系方式与政策变更</h2>
+    <ul>
+      <li>联系方式：请通过本项目 GitHub 仓库的 Issues 联系维护者：<a href="https://github.com/shilibushiyang/douyin-cleaner/issues">https://github.com/shilibushiyang/douyin-cleaner/issues</a></li>
+      <li>如本政策有更新，将在本页面发布并更新生效日期。</li>
+    </ul>
+
+    <hr>
+
+    <h2>English Summary</h2>
+    <p>ShuaTing · Douyin Web Cleaner (Unofficial) is a free, open-source extension that cleans Douyin / TikTok web pages and saves video resources locally in your browser.</p>
+    <ul>
+      <li><strong>No data collection, no tracking, no remote code, no network requests.</strong> All filtering and video handling happen on your device. There is no maintainer server.</li>
+      <li><strong>Local processing only.</strong> The extension reads card text and layout on douyin.com / tiktok.com pages solely to decide what to hide, and reads <code>&lt;video&gt;</code> state (playback status, muted, rate, current time, source URL) solely to pause off-screen/background videos and release their buffers. Nothing is transmitted to us or any third party.</li>
+      <li><strong>No platform changes.</strong> Hiding is done by adding local CSS classes / styles in your browser. The extension never writes to Douyin or TikTok, never touches your account, and never calls platform APIs.</li>
+      <li><strong>Local storage.</strong> Switches and the keyword list (max 100) are stored in <code>chrome.storage.local</code> (key <code>stConfig</code>); a “watch anyway” dismissal flag (<code>st:watch:&lt;video id&gt;</code>) is stored in the page's <code>sessionStorage</code>. Uninstalling the extension clears them.</li>
+      <li><strong>Permissions.</strong> Only <code>storage</code>; host access limited to <code>https://www.douyin.com/*</code> and <code>https://www.tiktok.com/*</code>.</li>
+      <li><strong>Contact.</strong> Please open an issue at <a href="https://github.com/shilibushiyang/douyin-cleaner/issues">https://github.com/shilibushiyang/douyin-cleaner/issues</a>.</li>
+    </ul>
+  </article>
+</main>
+</body>
+</html>

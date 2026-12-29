@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>精选页夹具（jingxuan）</title>
+  <!--
+    模拟 douyin.com/jingxuan 精选页瀑布流卡片结构（2026-12-27 Chrome 真实 DOM 摘录简化）：
+      div.discover-video-card-item[data-aweme-id]
+        > div.jingxuanVideoCard  （封面图 + 角标）
+        > p.caption               （标题 / 作者）
+    仅用于离线 E2E：验证精选页卡片也进入 CARD_SELECTORS，且「正在直播」角标被识别。
+  -->
+  <style>
+    body { margin: 0; background: #161823; color: #f1f1f1; font: 14px/1.5 sans-serif; }
+    .jingxuanFeedList { padding: 16px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+    .discover-video-card-item { width: 296px; }
+    .jingxuanVideoCard { position: relative; width: 296px; height: 190px; border-radius: 8px; overflow: hidden; background: #2a2a33; }
+    .jingxuanVideoCard img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .badge { position: absolute; left: 8px; top: 8px; background: #fe2c55; color: #fff; font-size: 12px; padding: 1px 6px; border-radius: 4px; }
+    .caption { margin: 6px 0 0; font-size: 13px; }
+    .promo { margin: 20px 16px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <div class="jingxuanFeedList">
+    <div class="bigCardWaterfallContainer grid">
+      <div class="discover-video-card-item" data-aweme-id="7001" id="jxBig">
+        <div class="jingxuanVideoCard">
+          <img class="discover-video-card-img" src="thumb.svg" alt="">
+        </div>
+        <p class="caption">周末 美食 探店 合集</p>
+      </div>
+      <div class="discover-video-card-item" data-aweme-id="7002" id="jxLive">
+        <div class="jingxuanVideoCard">
+          <img class="discover-video-card-img" src="thumb.svg" alt="">
+          <span class="badge">正在直播</span>
+        </div>
+        <p class="caption">主播和你说晚安</p>
+      </div>
+      <div class="discover-video-card-item" data-aweme-id="7003" id="jxAd">
+        <div class="jingxuanVideoCard">
+          <img class="discover-video-card-img" src="thumb.svg" alt="">
+          <span class="badge">广告</span>
+        </div>
+        <p class="caption">品牌新品推荐</p>
+      </div>
+      <div class="discover-video-card-item" data-aweme-id="7004" id="jxNormal">
+        <div class="jingxuanVideoCard">
+          <img class="discover-video-card-img" src="thumb.svg" alt="">
+        </div>
+        <p class="caption">普通视频卡片</p>
+      </div>
+      <div class="discover-video-card-item" data-aweme-id="7005" id="jxKw">
+        <div class="jingxuanVideoCard">
+          <img class="discover-video-card-img" src="thumb.svg" alt="">
+        </div>
+        <p class="caption">这个视频讲 测试词 的用法</p>
+      </div>
+      <div class="discover-video-card-item" data-aweme-id="7006" id="jxLiveLike">
+        <div class="jingxuanVideoCard">
+          <img class="discover-video-card-img" src="thumb.svg" alt="">
+        </div>
+        <p class="caption">正在直播的时候如何选品</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 不在卡片里的「正在直播」文字：不应误伤周围容器 -->
+  <div class="promo" id="jxPromoWrap">
+    <span id="jxPromoLive">正在直播</span>
+    <img src="thumb.svg" width="140" height="100" alt="">
+  </div>
+</body>
+</html>

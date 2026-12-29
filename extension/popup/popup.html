@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刷停 · 抖音网页净化（非官方）</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <img src="../icons/icon48.png" width="32" height="32" alt="">
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="brand">刷停</h1>
+          <p data-i18n="brandSub">抖音 / TikTok 净化 · 非官方</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+        <button id="masterToggle" class="power" type="button" role="switch" aria-checked="true" aria-label="总开关" title="总开关">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3.2v8.2"/>
+            <path d="M7 6.2a7.7 7.7 0 1 0 10 0"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="brand-bar" aria-hidden="true"></div>
+
+    <div id="masterBanner" class="master-banner" role="status" hidden>
+      <span data-i18n="masterOffBanner">总开关已关闭，下方净化与暂停功能暂未生效。</span>
+      <button id="masterEnable" class="master-enable" type="button" data-i18n="masterEnable">开启全部</button>
+    </div>
+
+    <main class="main" id="mainScroll">
+      <section class="status-card" aria-live="polite">
+        <div class="status-top">
+          <div class="status-info">
+            <div class="status-label"><span class="dot" id="siteDot"></span><span id="siteText" data-i18n="siteReading">读取当前页面…</span></div>
+            <div class="status-host" id="siteHost">—</div>
+          </div>
+          <div class="status-actions">
+            <button id="openSite" class="ghost-btn" type="button" hidden data-i18n="openSite">打开抖音</button>
+            <button id="rescanBtn" class="ghost-btn rescan-btn" type="button" hidden data-i18n="rescan" data-i18n-title="rescanTip" title="立即重新扫描当前页面">重扫</button>
+            <button id="reloadTab" class="ghost-btn warn-btn" type="button" hidden data-i18n="reloadTab">刷新页面生效</button>
+          </div>
+        </div>
+        <div class="stats" id="statsRow">
+          <div class="stat stat-main"><strong id="statClean">—</strong><span data-i18n="statHidden">本页已隐藏</span></div>
+          <div class="stat"><strong id="statReleased">—</strong><span data-i18n="statReleased">已释放缓冲</span></div>
+          <div class="stat"><strong id="statPaused">—</strong><span data-i18n="statPaused">已暂停</span></div>
+        </div>
+        <p class="page-stats" id="pageStats" aria-live="polite"></p>
+        <p class="status-note" id="statusNote" data-i18n="statusPrivacy" title="">只在本机改页面显示，不联网、不收集数据。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="cleanTitle">
+        <div class="panel-head">
+          <h2 id="cleanTitle" data-i18n="panelClean">网页净化</h2>
+          <span class="panel-note" data-i18n="panelCleanNote">悬停查看完整说明</span>
+        </div>
+        <div class="rows">
+          <div class="row" data-path="clean.downloadPrompts" data-i18n-title="cleanDownloadDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="cleanDownloadName">下载与推广</span>
+              <span class="row-desc" data-i18n="cleanDownloadDesc">隐藏客户端下载入口、下载横幅与「获取应用」推广</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="下载与推广" data-i18n-aria="cleanDownloadName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="clean.loginPopup" data-i18n-title="cleanLoginDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="cleanLoginName">弹窗与引导</span>
+              <span class="row-desc" data-i18n="cleanLoginDesc">点掉登录弹窗与「我知道了」新手引导（不绕过登录）</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="弹窗与引导" data-i18n-aria="cleanLoginName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="clean.ads" data-i18n-title="cleanAdsDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="cleanAdsName">广告卡片</span>
+              <span class="row-desc" data-i18n="cleanAdsDesc">隐藏带「广告 / Ad / Sponsored」角标的卡片</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="广告卡片" data-i18n-aria="cleanAdsName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="clean.liveCards" data-i18n-title="cleanLiveDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="cleanLiveName">直播卡片</span>
+              <span class="row-desc" data-i18n="cleanLiveDesc">隐藏「直播中 / 正在直播 / LIVE」卡片（导航“直播”不动）</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="直播卡片" data-i18n-aria="cleanLiveName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="clean.redDots" data-i18n-title="cleanRedDotDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="cleanRedDotName">红点角标</span>
+              <span class="row-desc" data-i18n="cleanRedDotDesc">隐藏左侧导航、通知与小游戏等未读红点</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="红点角标" data-i18n-aria="cleanRedDotName"><span class="knob"></span></button>
+          </div>
+        </div>
+
+        <div class="keyword-box" data-i18n-title="keywordHint">
+          <div class="keyword-head">
+            <div class="kw-left">
+              <label for="keywordInput" data-i18n="keywordLabel">关键词屏蔽</label>
+              <span class="kw-tip" data-i18n="keywordHintShort">支持 /正则/i · 点词改 · ×删</span>
+            </div>
+            <span id="keywordCount">0 个</span>
+          </div>
+          <div class="keyword-add">
+            <input id="keywordInput" class="keyword-input" type="text" placeholder="关键词或 /正则/i，如：带货" maxlength="60" spellcheck="false" autocomplete="off" data-i18n-placeholder="keywordPlaceholder" data-i18n-aria="keywordLabel">
+            <button id="keywordAdd" class="add-btn" type="button" data-i18n="keywordAdd">添加</button>
+          </div>
+          <p class="keyword-error" id="keywordError" role="alert" hidden></p>
+          <div class="chips" id="keywordChips" data-empty="还没有屏蔽关键词"></div>
+        </div>
+      </section>
+
+      <section class="panel video-panel" aria-labelledby="videoTitle">
+        <div class="panel-head">
+          <h2 id="videoTitle" data-i18n="panelVideo">视频省资源</h2>
+          <span class="panel-note" id="videoSummary">—</span>
+        </div>
+        <div class="rows">
+          <div class="row" data-path="video.pauseWhenHidden" data-i18n-title="videoHiddenDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="videoHiddenName">切标签时暂停</span>
+              <span class="row-desc" data-i18n="videoHiddenDesc">切到其他标签页时暂停并释放视频（回来自动恢复）</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="切标签时暂停" data-i18n-aria="videoHiddenName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="video.pauseOffscreen" data-i18n-title="videoPauseOffscreenDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="videoPauseOffscreenName">离屏时暂停</span>
+              <span class="row-desc" data-i18n="videoPauseOffscreenDesc">滑出屏幕的视频自动暂停，回到视口再继续</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="离屏时暂停" data-i18n-aria="videoPauseOffscreenName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="video.releaseBuffer" data-i18n-title="videoReleaseDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="videoReleaseName">离屏释放缓冲</span>
+              <span class="row-desc" data-i18n="videoReleaseDesc">移除 src 并 load() 释放内存、CPU 与带宽（blob 流只暂停）</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="离屏释放缓冲" data-i18n-aria="videoReleaseName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="video.autoResume" data-i18n-title="videoResumeDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="videoResumeName">回来自动恢复</span>
+              <span class="row-desc" data-i18n="videoResumeDesc">关闭后，回到屏幕的视频保持暂停，等你手动点播放</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="回来自动恢复" data-i18n-aria="videoResumeName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="video.keepIdleAlive" data-i18n-title="videoKeepIdleDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="videoKeepIdleName">防无操作暂停</span>
+              <span class="row-desc" data-i18n="videoKeepIdleDesc">前台长时间无操作被抖音暂停后自动点「继续播放」（默认关）</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="防无操作暂停" data-i18n-aria="videoKeepIdleName"><span class="knob"></span></button>
+          </div>
+          <div class="row" data-path="video.noHoverPreview" data-i18n-title="videoHoverDesc">
+            <div class="row-text">
+              <span class="row-name" data-i18n="videoHoverName">禁悬停预览</span>
+              <span class="row-desc" data-i18n="videoHoverDesc">鼠标划过精选 / 探索卡片时不自动播放预览视频（默认关）</span>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="禁悬停预览" data-i18n-aria="videoHoverName"><span class="knob"></span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-notice"><span data-i18n="footerNotice">免费开源 · 禁止倒卖或付费出售 ·</span> <span id="versionLabel">v0.3.6</span></p>
+      <span class="footer-local" data-i18n="footerLocal">本地运行</span>
+    </footer>
+  </div>
+  <script src="../core/config.js"></script>
+  <script src="../core/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

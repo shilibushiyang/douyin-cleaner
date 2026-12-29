@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>登录 | TikTok</title>
+  <!-- 离线夹具：TikTok 未登录时的年龄/登录提示变体（实测 #login-modal 无叉号，只有「跳过」按钮） -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.4 sans-serif; background: #000; color: #fff; }
+    #login-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; z-index: 50; }
+    #loginModalContentContainer { width: 380px; height: 300px; background: #161823; position: relative; padding: 16px; }
+    .skip-btn { width: 90px; height: 36px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="normalCard" data-e2e="explore-item" style="width:238px;height:318px;background:#222;">
+      <img src="thumb.svg" alt="" style="width:238px;height:318px;display:block;">
+      <div>ordinary video</div>
+    </div>
+  </main>
+  <div id="login-modal">
+    <div id="loginModalContentContainer" data-e2e="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+      <h2 id="login-modal-title" data-e2e="login-title">登录 TikTok</h2>
+      <button type="button" class="skip-btn">跳过</button>
+    </div>
+  </div>
+  <script>
+    // 模拟 TikTok 的真实行为：点击弹窗自带的「跳过」后，弹窗节点由页面自己移除
+    document.querySelector('.skip-btn').addEventListener('click', function () {
+      var modal = document.getElementById('login-modal');
+      if (modal) modal.remove();
+      window.__ageGateSkipped = true;
+    });
+  </script>
+</body>
+</html>
